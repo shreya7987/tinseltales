@@ -805,3 +805,73 @@ h1 {
         animation: none;
     }
 }
+
+/* =====================================
+   TINSELTales - STUDIO THEMES
+===================================== */
+
+/* Pink Wonderland */
+
+.studio-page.theme-pink {
+    background:
+        radial-gradient(ellipse at top,
+        #75466f, transparent 60%),
+        linear-gradient(145deg,
+        #241329, #492644, #171020);
+}
+
+.theme-pink .studio-header {
+    background: rgba(45, 18, 45, 0.8);
+}
+
+.theme-pink .tree-preview {
+    background:
+        radial-gradient(circle,
+        rgba(255, 180, 225, 0.2), transparent 65%),
+        rgba(65, 32, 65, 0.8);
+    border-color: #e9a8d2;
+}
+
+.theme-pink .decoration-panel {
+    background: rgba(65, 35, 65, 0.85);
+    border-color: rgba(255, 190, 225, 0.3);
+}
+
+.theme-pink .decoration-panel h2,
+.theme-pink .studio-intro h1 {
+    color: #ffc5e7;
+}
+
+.theme-pink .preview-tree-button {
+    background: linear-gradient(135deg,
+    #ffd2e9, #d99bc9);
+    color: #44203c;
+}
+
+/* Midnight Magic */
+
+.studio-page.theme-midnight {
+    background:
+        radial-gradient(ellipse at top,
+        #263d70, transparent 60%),
+        linear-gradient(145deg,
+        #070d22, #14264b, #080d1d);
+}
+
+.theme-midnight .tree-preview {
+    border-color: #a9c9ef;
+}
+
+.theme-midnight .decoration-panel {
+    border-color: rgba(170, 200, 255, 0.3);
+}
+
+.theme-midnight .decoration-panel h2,
+.theme-midnight .studio-intro h1 {
+    color: #d5dfff;
+}
+
+.theme-midnight .preview-tree-button {
+    background: linear-gradient(135deg,
+    #e4d6a9, #a9c9ef);
+}
