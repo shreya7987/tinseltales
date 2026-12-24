@@ -1124,3 +1124,25 @@ h1 {
 .christmas-tree[data-tree-style="fantasy"] .tree-layer {
     transform: translateX(-50%) scaleX(0.92);
 }
+/* =====================================
+   STEP 20 - INTERACTIVE DECORATIONS
+===================================== */
+
+.tree-decoration-item {
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: filter 0.2s ease;
+}
+
+.tree-decoration-item:hover {
+    transform: translate(-50%, -50%) scale(1.2);
+    filter: drop-shadow(0 0 12px gold);
+}
+
+.tree-decoration-item:active {
+    cursor: grabbing;
+    z-index: 20;
+    filter: drop-shadow(0 0 15px #ffe6a3);
+}
