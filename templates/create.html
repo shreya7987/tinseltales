@@ -236,10 +236,31 @@
                     </button>
                 </div>
 
-                <button class="preview-tree-button"
-                        onclick="previewTree()">
-                    ✨ Preview My Tree
-                </button>
+                <div class="tree-action-toolbar">
+    <button onclick="undoTree()" id="undoButton" disabled>
+        ↶ Undo
+    </button>
+
+    <button onclick="redoTree()" id="redoButton" disabled>
+        ↷ Redo
+    </button>
+
+    <button onclick="shareTree()">
+        🔗 Share My Tree
+    </button>
+
+    <button onclick="previewTree()">
+        ✨ Preview My Tree
+    </button>
+</div>
+
+<div id="shareOptions" class="share-options" hidden>
+    <button onclick="copyTreeLink()">📋 Copy Link</button>
+    <button onclick="shareWhatsApp()">💬 WhatsApp</button>
+    <button onclick="shareEmail()">✉️ Email</button>
+    <button onclick="shareTelegram()">✈️ Telegram</button>
+    <button onclick="nativeShareTree()">📤 More</button>
+</div>
 
             </div>
 
