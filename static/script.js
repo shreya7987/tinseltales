@@ -475,19 +475,69 @@ function loadSharedTree() {
 
     try {
         const encoded = decodeURIComponent(match[1]);
-        const state = JSON.parse(decodeURIComponent(escape(atob(encoded))));
+        const state = JSON.parse(
+            decodeURIComponent(escape(atob(encoded)))
+        );
 
         restoreTreeState(state);
+
         undoStack = [JSON.stringify(state)];
         redoStack = [];
         updateHistoryButtons();
 
-        const message = document.getElementById("previewMessage");
-        if (message) message.textContent = "🎄 A shared Christmas creation has been opened!";
-    } catch {
-        console.warn("The shared tree link could not be read.");
+        // Enter shared-tree viewing mode
+        const tree = document.getElementById("christmasTree");
+
+        if (tree) {
+            let current = tree;
+
+            while (current && current !== document.body) {
+                const parent = current.parentElement;
+
+                if (!parent) break;
+
+                [...parent.children].forEach(sibling => {
+                    if (sibling !== current) {
+                        sibling.style.display = "none";
+                    }
+                });
+
+                current = parent;
+            }
+        }
+
+        // Add the create-your-own button
+        const button = document.createElement("button");
+
+        button.textContent = "🎄 Create Your Own Tree";
+        button.style.cssText = `
+            position: fixed;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 99999;
+            padding: 13px 22px;
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: 30px;
+            background: #a82d65;
+            color: white;
+            font-family: Georgia, serif;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        `;
+
+        button.onclick = function() {
+            window.location.href = "/create";
+        };
+
+        document.body.appendChild(button);
+
+    } catch (error) {
+        console.warn("The shared tree link could not be read.", error);
     }
 }
+
 
 // Snowfall
 function createSnowfall() {
