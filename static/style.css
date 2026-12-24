@@ -1295,3 +1295,37 @@ h1 {
     position: absolute;
     z-index: 7;
 }
+/* =====================================
+   TINSELTales - SIX TREE PERSONALITIES
+===================================== */
+
+/* Classic Evergreen */
+#christmasTree[data-tree-style="classic"] .tree-illustration {
+    filter: none;
+}
+
+/* Snow Queen */
+#christmasTree[data-tree-style="snow"] .tree-illustration {
+    filter: grayscale(0.8) brightness(1.65) saturate(0.35);
+}
+
+/* Pink Fantasy */
+#christmasTree[data-tree-style="pink"] .tree-illustration {
+    filter: hue-rotate(205deg) saturate(1.45) brightness(1.12);
+}
+
+/* Elegant Slim */
+#christmasTree[data-tree-style="slim"] .tree-illustration {
+    transform: scaleX(0.76);
+    transform-origin: center bottom;
+}
+
+/* Golden Glow */
+#christmasTree[data-tree-style="golden"] .tree-illustration {
+    filter: sepia(0.85) saturate(1.8) hue-rotate(350deg) brightness(1.15);
+}
+
+/* Fantasy Tree */
+#christmasTree[data-tree-style="fantasy"] .tree-illustration {
+    filter: hue-rotate(85deg) saturate(1.8) brightness(1.1);
+}
