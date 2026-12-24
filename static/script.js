@@ -55,74 +55,66 @@ function selectTree(type) {
     message.textContent =
         "✨ " + treeNames[type] + " selected!";
 }
-let selectedDecoration = null;
-let decorationRotation = 0;
-let decorationSize = 30;
+
 // STEP 4: Add movable decorations
 
-function addDecoration(decoration) {
+let selectedDecoration = null;
 
+function addDecoration(decoration) {
     const tree = document.getElementById("christmasTree");
+    if (!tree) return;
 
     const item = document.createElement("span");
 
     item.className = "tree-decoration-item";
     item.textContent = decoration;
-item.style.fontSize = "30px";
-item.dataset.rotation = "0";
-item.dataset.size = "30";
+    item.style.fontSize = "30px";
     item.style.left = (25 + Math.random() * 50) + "%";
     item.style.top = (25 + Math.random() * 50) + "%";
-
-    item.style.touchAction = "none";
+    item.style.transform = "translate(-50%, -50%) rotate(0deg)";
+    item.dataset.rotation = "0";
+    item.dataset.size = "30";
 
     tree.appendChild(item);
 
     let dragging = false;
 
-     item.addEventListener("pointerdown", function(event) {
+    item.addEventListener("pointerdown", function(event) {
+        selectedDecoration = item;
 
-    selectedDecoration = item;
+        const slider = document.getElementById("decorationSize");
+        const sizeLabel = document.getElementById("decorationSizeValue");
 
-    decorationRotation = Number(item.dataset.rotation);
-    decorationSize = Number(item.dataset.size);
+        if (slider) slider.value = item.dataset.size;
+        if (sizeLabel) sizeLabel.textContent = item.dataset.size + "px";
 
-    document.getElementById("decorationSize").value = decorationSize;
-    document.getElementById("decorationSizeValue").textContent =
-        decorationSize + "px";
+        dragging = true;
+        item.setPointerCapture(event.pointerId);
+    });
 
-    dragging = true;
-    item.setPointerCapture(event.pointerId);
-
-});
     item.addEventListener("pointermove", function(event) {
-
         if (!dragging) return;
 
         const rect = tree.getBoundingClientRect();
 
-        let x = event.clientX - rect.left;
-        let y = event.clientY - rect.top;
-
-        x = Math.max(10, Math.min(x, rect.width - 10));
-        y = Math.max(10, Math.min(y, rect.height - 10));
+        const x = Math.max(10, Math.min(event.clientX - rect.left, rect.width - 10));
+        const y = Math.max(10, Math.min(event.clientY - rect.top, rect.height - 10));
 
         item.style.left = (x / rect.width * 100) + "%";
         item.style.top = (y / rect.height * 100) + "%";
-
     });
 
-    item.addEventListener("pointerup", function() {
+    function stopDragging() {
         dragging = false;
-    });
+    }
 
-    item.addEventListener("pointercancel", function() {
-        dragging = false;
+    item.addEventListener("pointerup", stopDragging);
+    item.addEventListener("pointercancel", stopDragging);
+
+    item.addEventListener("dblclick", function() {
+        item.remove();
+        if (selectedDecoration === item) selectedDecoration = null;
     });
-    // Remove decoration on double click or double tap
-item.addEventListener("dblclick", function() {
-    item.remove();
-});
 }
 
 // STEP 5: Toggle Christmas lights
@@ -286,40 +278,3 @@ function enableMessageDragging() {
 
 enableMessageDragging();
 // STEP 51: Resize selected decoration
-
-document.getElementById("decorationSize")?.addEventListener("input", function() {
-    if (!selectedDecoration) return;
-
-    decorationSize = Number(this.value);
-
-    selectedDecoration.style.fontSize = decorationSize + "px";
-    selectedDecoration.dataset.size = decorationSize;
-
-    document.getElementById("decorationSizeValue").textContent =
-        decorationSize + "px";
-});
-
-
-// Rotate selected decoration
-
-function rotateDecoration(angle) {
-    if (!selectedDecoration) return;
-
-    decorationRotation += angle;
-
-    selectedDecoration.dataset.rotation = decorationRotation;
-
-    selectedDecoration.style.transform =
-        "translate(-50%, -50%) rotate(" +
-        decorationRotation + "deg)";
-}
-
-
-// Remove selected decoration
-
-function removeSelectedDecoration() {
-    if (!selectedDecoration) return;
-
-    selectedDecoration.remove();
-    selectedDecoration = null;
-}
