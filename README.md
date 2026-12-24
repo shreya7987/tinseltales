@@ -1,4 +1,4 @@
-#🎄 TinselTales – Interactive Christmas Tree Decoration Studio
+🎄 TinselTales – Interactive Christmas Tree Decoration Studio
 
 TinselTales is a creative and interactive web application that allows users to design, decorate and share their own virtual Christmas trees.
 Choose a festive theme, customise your tree with beautiful decorations, add personalised Christmas wishes and share your creation with friends and family!
