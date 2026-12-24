@@ -1330,38 +1330,50 @@ h1 {
     filter: hue-rotate(85deg) saturate(1.8) brightness(1.1);
 }
 /* ==================================
-   CHRISTMAS TREE - GLOWING LIGHTS
+   DENSE CHRISTMAS FAIRY LIGHTS
 ================================== */
 
 #christmasTree.lights-on::after {
     content: "";
     position: absolute;
-    inset: 12% 12% 12%;
+    inset: 8% 8% 8%;
     z-index: 3;
     pointer-events: none;
 
-    background:
-        radial-gradient(circle at 50% 15%, #fff7a6 0 3px, transparent 5px),
-        radial-gradient(circle at 35% 25%, #ffdc65 0 3px, transparent 5px),
-        radial-gradient(circle at 65% 29%, #ff8b9d 0 3px, transparent 5px),
-        radial-gradient(circle at 45% 42%, #fff7a6 0 3px, transparent 5px),
-        radial-gradient(circle at 75% 48%, #7ce8ff 0 3px, transparent 5px),
-        radial-gradient(circle at 25% 52%, #ffdc65 0 3px, transparent 5px),
-        radial-gradient(circle at 55% 62%, #ff8b9d 0 3px, transparent 5px),
-        radial-gradient(circle at 35% 75%, #fff7a6 0 3px, transparent 5px),
-        radial-gradient(circle at 70% 78%, #7ce8ff 0 3px, transparent 5px);
+    background-image:
+        radial-gradient(circle, #fff8b0 0 2px, transparent 4px),
+        radial-gradient(circle, #ffca52 0 2px, transparent 4px),
+        radial-gradient(circle, #ff7b91 0 2px, transparent 4px),
+        radial-gradient(circle, #85eaff 0 2px, transparent 4px),
+        radial-gradient(circle, #ffffff 0 2px, transparent 4px);
 
-    animation: fairyTwinkle 1.8s ease-in-out infinite alternate;
+    background-size:
+        31px 37px,
+        39px 43px,
+        47px 39px,
+        35px 49px,
+        53px 45px;
+
+    background-position:
+        0 0,
+        12px 9px,
+        22px 18px,
+        5px 25px,
+        17px 4px;
+
+    animation: fairyTwinkle 1.5s ease-in-out infinite alternate;
+
+    filter: drop-shadow(0 0 4px gold);
 }
 
 @keyframes fairyTwinkle {
     from {
-        opacity: .55;
-        filter: brightness(1);
+        opacity: .65;
+        filter: brightness(1) drop-shadow(0 0 3px gold);
     }
+
     to {
         opacity: 1;
-        filter: brightness(1.8)
-                drop-shadow(0 0 7px gold);
+        filter: brightness(1.8) drop-shadow(0 0 8px gold);
     }
 }
