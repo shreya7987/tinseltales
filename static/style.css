@@ -1189,3 +1189,21 @@ h1 {
     font-size: 17px;
     margin-top: 18px;
 }
+/* STEP 28: Message displayed on the tree */
+
+.tree-personal-message {
+    position: absolute;
+    top: 72%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 85%;
+    text-align: center;
+    color: #fff4c7;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-weight: bold;
+    text-shadow: 0 0 8px gold, 0 0 14px rgba(255, 220, 120, 0.8);
+    z-index: 10;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+}
