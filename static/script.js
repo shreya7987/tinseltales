@@ -80,7 +80,16 @@ function addDecoration(decoration) {
     let dragging = false;
 
     item.addEventListener("pointerdown", function(event) {
-        selectedDecoration = item;
+    event.preventDefault();
+
+    selectedDecoration = item;
+
+    document.querySelectorAll(".tree-decoration-item")
+        .forEach(decoration => {
+            decoration.classList.remove("selected-decoration");
+        });
+
+    item.classList.add("selected-decoration");
 
         const slider = document.getElementById("decorationSize");
         const sizeLabel = document.getElementById("decorationSizeValue");
@@ -292,7 +301,21 @@ function updateDecorationSize() {
 }
 
 function rotateDecoration(angle) {
-    if (!selectedDecoration) return;
+    alert("Rotate button clicked!");
+
+    if (!selectedDecoration) {
+        alert("Please select a decoration first!");
+        return;
+    }
+
+    const rotation =
+        Number(selectedDecoration.dataset.rotation || 0) + angle;
+
+    selectedDecoration.dataset.rotation = rotation;
+
+    selectedDecoration.style.transform =
+        "translate(-50%, -50%) rotate(" + rotation + "deg)";
+}
 
     const rotation =
         Number(selectedDecoration.dataset.rotation || 0) + angle;
