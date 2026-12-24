@@ -1329,3 +1329,39 @@ h1 {
 #christmasTree[data-tree-style="fantasy"] .tree-illustration {
     filter: hue-rotate(85deg) saturate(1.8) brightness(1.1);
 }
+/* ==================================
+   CHRISTMAS TREE - GLOWING LIGHTS
+================================== */
+
+#christmasTree.lights-on::after {
+    content: "";
+    position: absolute;
+    inset: 12% 12% 12%;
+    z-index: 3;
+    pointer-events: none;
+
+    background:
+        radial-gradient(circle at 50% 15%, #fff7a6 0 3px, transparent 5px),
+        radial-gradient(circle at 35% 25%, #ffdc65 0 3px, transparent 5px),
+        radial-gradient(circle at 65% 29%, #ff8b9d 0 3px, transparent 5px),
+        radial-gradient(circle at 45% 42%, #fff7a6 0 3px, transparent 5px),
+        radial-gradient(circle at 75% 48%, #7ce8ff 0 3px, transparent 5px),
+        radial-gradient(circle at 25% 52%, #ffdc65 0 3px, transparent 5px),
+        radial-gradient(circle at 55% 62%, #ff8b9d 0 3px, transparent 5px),
+        radial-gradient(circle at 35% 75%, #fff7a6 0 3px, transparent 5px),
+        radial-gradient(circle at 70% 78%, #7ce8ff 0 3px, transparent 5px);
+
+    animation: fairyTwinkle 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes fairyTwinkle {
+    from {
+        opacity: .55;
+        filter: brightness(1);
+    }
+    to {
+        opacity: 1;
+        filter: brightness(1.8)
+                drop-shadow(0 0 7px gold);
+    }
+}
