@@ -55,7 +55,9 @@ function selectTree(type) {
     message.textContent =
         "✨ " + treeNames[type] + " selected!";
 }
-
+let selectedDecoration = null;
+let decorationRotation = 0;
+let decorationSize = 30;
 // STEP 4: Add movable decorations
 
 function addDecoration(decoration) {
