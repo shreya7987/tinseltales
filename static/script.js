@@ -205,10 +205,13 @@ applySavedTheme();
 
 // STEP 29: Display message on the Christmas tree
 
+// STEP 34: Display customised Christmas greeting
+
 function addCustomMessage() {
     const input = document.getElementById("customMessage");
     const message = document.getElementById("treeMessage");
     const treeMessage = document.getElementById("treePersonalMessage");
+    const color = document.getElementById("messageColor");
 
     const text = input.value.trim();
 
@@ -218,6 +221,13 @@ function addCustomMessage() {
         treeMessage.textContent = "";
         return;
     }
+
+    treeMessage.textContent = text;
+    treeMessage.style.color = color.value;
+
+    message.textContent =
+        "✨ Your customised Christmas wishes are on your tree! ✨";
+}
 
     treeMessage.textContent = text;
 
