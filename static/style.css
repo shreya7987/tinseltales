@@ -1377,3 +1377,34 @@ h1 {
         filter: brightness(1.8) drop-shadow(0 0 8px gold);
     }
 }
+/* Individual animated fairy lights */
+
+#christmasTree.lights-on::after {
+    content: none;
+}
+
+.fairy-light {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    z-index: 4;
+    pointer-events: none;
+
+    box-shadow: 0 0 5px 2px currentColor,
+                0 0 12px 4px currentColor;
+
+    animation: individualTwinkle 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes individualTwinkle {
+    from {
+        opacity: .45;
+        transform: scale(.75);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.35);
+    }
+}
