@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Your Wonderland | TinselTales</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="theme-page">
+
+    <main class="theme-container">
+
+        <p class="christmas-label">
+            ✨ YOUR CHRISTMAS STORY BEGINS HERE ✨
+        </p>
+
+        <h1>Choose Your Wonderland</h1>
+
+        <p class="theme-description">
+            Every magical Christmas begins with a little imagination.
+            Choose the world that inspires you!
+        </p>
+
+        <section class="theme-options">
+
+            <!-- Pink Wonderland -->
+            <div class="theme-card pink-card">
+
+                <div class="theme-icon">🎀</div>
+
+                <h2>Pink Wonderland</h2>
+
+                <p>
+                    A dreamy world of pastel pink,
+                    lavender, sparkling lights and
+                    rose-gold magic.
+                </p>
+
+                <button onclick="chooseTheme('pink')">
+                    Enter Pink Wonderland ✨
+                </button>
+
+            </div>
+
+            <!-- Midnight Magic -->
+            <div class="theme-card midnight-card">
+
+                <div class="theme-icon">🌙</div>
+
+                <h2>Midnight Magic</h2>
+
+                <p>
+                    A mystical winter night filled
+                    with midnight blue, golden
+                    sparkles and silver elegance.
+                </p>
+
+                <button onclick="chooseTheme('midnight')">
+                    Enter Midnight Magic ✨
+                </button>
+
+            </div>
+
+        </section>
+
+        <a href="/" class="back-link">
+            ← Back to Welcome
+        </a>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
