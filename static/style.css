@@ -977,3 +977,43 @@ h1 {
 .tree-decoration-item {
     z-index: 8;
 }
+
+/* =====================================
+   STEP 12 - SIX TREE PERSONALITIES
+===================================== */
+
+/* Classic Evergreen */
+.christmas-tree[data-tree-style="classic"] .tree-layer {
+    border-bottom-color: #176b3b;
+}
+
+/* Snow Queen - green tree with frosted edges */
+.christmas-tree[data-tree-style="snow"] .tree-layer {
+    filter:
+        drop-shadow(0 0 5px #d9efff)
+        drop-shadow(0 5px 4px rgba(0,0,0,0.3));
+}
+
+/* Pink Fantasy - soft pink atmosphere */
+.christmas-tree[data-tree-style="pink"] .tree-layer {
+    border-bottom-color: #176b3b;
+    filter: drop-shadow(0 0 8px rgba(255,190,225,0.5));
+}
+
+/* Elegant Slim */
+.christmas-tree[data-tree-style="slim"] .tree-layer {
+    transform: translateX(-50%) scaleX(0.72);
+}
+
+/* Golden Glow */
+.christmas-tree[data-tree-style="golden"] .tree-layer {
+    border-bottom-color: #286b3d;
+    filter: drop-shadow(0 0 9px rgba(255,205,100,0.5));
+}
+
+/* Fantasy Tree */
+.christmas-tree[data-tree-style="fantasy"] .tree-layer {
+    filter:
+        drop-shadow(0 0 7px #9bdcff)
+        drop-shadow(0 5px 4px rgba(0,0,0,0.3));
+}
