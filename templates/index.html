@@ -3,12 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TinselTales - Christmas Magic</title>
+
+    <title>Tinsel Tales | Christmas Magic</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
 
-    <h1>Welcome to Tinsel Tales! ❄️🎄</h1>
-    <p>Create, decorate and share your Christmas magic☃️!</p>
+    <h1>🎄 Welcome to Tinsel Tales! 🎄</h1>
+
+    <p>☃️Create, decorate and share your Christmas magic☃️!</p>
+
+    <button onclick="welcomeMessage()">
+       ✨️ Enter the Christmas Wonderland ✨
+    </button>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
 
 </body>
 </html>
