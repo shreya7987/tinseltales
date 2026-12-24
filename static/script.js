@@ -1,23 +1,126 @@
-// TinselTales - Navigation and Theme Selection
+// =====================================
+// TINSELTales - MAIN JAVASCRIPT
+// =====================================
 
-// Open the theme selection page
+
+// STEP 1: Welcome page navigation
+
 function welcomeMessage() {
     window.location.href = "/themes";
 }
 
-// Store the selected Christmas theme
+
+// STEP 2: Theme selection
+
 function chooseTheme(theme) {
 
     localStorage.setItem("selectedTheme", theme);
 
-    if (theme === "pink") {
-        console.log("Pink Wonderland selected! 🎀");
-    }
-
-    else if (theme === "midnight") {
-        console.log("Midnight Magic selected! 🌙");
-    }
-
-    // The decoration studio will be our next page
     window.location.href = "/create";
+}
+
+
+// STEP 3: Select Christmas tree style
+
+function selectTree(type) {
+
+    const tree = document.getElementById("christmasTree");
+    const treeTop = tree.querySelector(".tree-top");
+
+    if (type === "classic") {
+        treeTop.textContent = "🎄";
+    }
+
+    else if (type === "snow") {
+        treeTop.textContent = "🌲";
+    }
+
+    else if (type === "pink") {
+        treeTop.textContent = "🎄";
+    }
+
+    tree.dataset.treeStyle = type;
+}
+
+
+// STEP 4: Add decorations
+
+function addDecoration(decoration) {
+
+    const tree = document.getElementById("christmasTree");
+
+    const item = document.createElement("span");
+
+    item.className = "tree-decoration-item";
+    item.textContent = decoration;
+
+    // Random position within the tree preview
+    item.style.left = (25 + Math.random() * 50) + "%";
+    item.style.top = (25 + Math.random() * 50) + "%";
+
+    tree.appendChild(item);
+}
+
+
+// STEP 5: Toggle Christmas lights
+
+function toggleLights() {
+
+    const tree = document.getElementById("christmasTree");
+
+    tree.classList.toggle("lights-on");
+}
+
+
+// STEP 6: Surprise Me
+
+function surpriseTree() {
+
+    const decorations = [
+        "🔴", "🎀", "🔔", "❄️",
+        "🍬", "✨", "🟡", "💎"
+    ];
+
+    clearTree();
+
+    for (let i = 0; i < 10; i++) {
+
+        const randomDecoration =
+            decorations[
+                Math.floor(Math.random() * decorations.length)
+            ];
+
+        addDecoration(randomDecoration);
+    }
+
+    document.getElementById("previewMessage").textContent =
+        "🎁 A little Christmas surprise has arrived!";
+}
+
+
+// STEP 7: Reset Christmas tree
+
+function clearTree() {
+
+    const tree = document.getElementById("christmasTree");
+
+    const decorations =
+        tree.querySelectorAll(".tree-decoration-item");
+
+    decorations.forEach(item => item.remove());
+
+    tree.classList.remove("lights-on");
+
+    document.getElementById("previewMessage").textContent =
+        "Your tree is ready for a fresh beginning! ✨";
+}
+
+
+// STEP 8: Preview Christmas tree
+
+function previewTree() {
+
+    document.getElementById("previewMessage").textContent =
+        "✨ Your Christmas masterpiece is ready for preview!";
+
 }
