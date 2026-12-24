@@ -56,7 +56,7 @@ function selectTree(type) {
         "✨ " + treeNames[type] + " selected!";
 }
 
-// STEP 4: Add decorations
+// STEP 4: Add movable decorations
 
 function addDecoration(decoration) {
 
@@ -67,13 +67,47 @@ function addDecoration(decoration) {
     item.className = "tree-decoration-item";
     item.textContent = decoration;
 
-    // Random position within the tree preview
     item.style.left = (25 + Math.random() * 50) + "%";
     item.style.top = (25 + Math.random() * 50) + "%";
 
-    tree.appendChild(item);
-}
+    item.style.touchAction = "none";
 
+    tree.appendChild(item);
+
+    let dragging = false;
+
+    item.addEventListener("pointerdown", function(event) {
+
+        dragging = true;
+        item.setPointerCapture(event.pointerId);
+
+    });
+
+    item.addEventListener("pointermove", function(event) {
+
+        if (!dragging) return;
+
+        const rect = tree.getBoundingClientRect();
+
+        let x = event.clientX - rect.left;
+        let y = event.clientY - rect.top;
+
+        x = Math.max(10, Math.min(x, rect.width - 10));
+        y = Math.max(10, Math.min(y, rect.height - 10));
+
+        item.style.left = (x / rect.width * 100) + "%";
+        item.style.top = (y / rect.height * 100) + "%";
+
+    });
+
+    item.addEventListener("pointerup", function() {
+        dragging = false;
+    });
+
+    item.addEventListener("pointercancel", function() {
+        dragging = false;
+    });
+}
 
 // STEP 5: Toggle Christmas lights
 
