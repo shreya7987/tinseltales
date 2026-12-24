@@ -49,54 +49,97 @@
 
     <div class="tree-star">⭐</div>
 
-    <svg class="tree-illustration"
-         viewBox="0 0 300 390"
-         xmlns="http://www.w3.org/2000/svg">
+<svg class="tree-illustration"
+     viewBox="0 0 300 390"
+     xmlns="http://www.w3.org/2000/svg">
 
-        <defs>
-            <linearGradient id="pineGradient" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#397c4b"/>
-                <stop offset="45%" stop-color="#155d37"/>
-                <stop offset="100%" stop-color="#07351f"/>
-            </linearGradient>
+    <defs>
+        <linearGradient id="pineGradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#478d50"/>
+            <stop offset="45%" stop-color="#176039"/>
+            <stop offset="100%" stop-color="#062b1b"/>
+        </linearGradient>
 
-            <linearGradient id="branchHighlight" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#65a66b"/>
-                <stop offset="100%" stop-color="#17472b"/>
-            </linearGradient>
-        </defs>
+        <linearGradient id="pineLight" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#80b978"/>
+            <stop offset="100%" stop-color="#205533"/>
+        </linearGradient>
+    </defs>
 
-        <!-- Central foliage -->
-        <path d="M150 18
-        C130 65 105 100 65 145
-        C85 140 95 153 30 205
-        C55 195 70 211 18 263
-        C58 245 80 266 10 320
-        C75 302 105 328 55 360
-        L245 360
-        C195 328 225 302 290 320
-        C220 266 242 245 282 263
-        C230 211 245 195 270 205
-        C205 153 215 140 235 145
-        C195 100 170 65 150 18Z"
+    <!-- Main tree silhouette -->
+    <path d="
+        M150 12
+        C132 52 119 75 92 105
+        L112 99 72 143 100 134
+        45 183 91 169
+        25 226 86 210
+        13 275 91 251
+        24 316 112 286
+        65 356 150 345
+        235 356 188 286
+        276 316 287 275
+        214 251 275 226
+        209 210 255 183
+        200 169 227 143
+        188 134 228 99
+        208 105 181 75
+        168 52 Z"
         fill="url(#pineGradient)"
-        stroke="#0a3823"
-        stroke-width="3"/>
+        stroke="#092f1d"
+        stroke-width="2"/>
 
-        <!-- Layered fir branches -->
-        <g fill="url(#branchHighlight)" stroke="#0a4428" stroke-width="2">
-            <path d="M150 48 L115 105 L135 96 L91 139 L125 128 L73 169 L132 155 L150 116 L168 155 L227 169 L175 128 L209 139 L165 96 L185 105Z"/>
-            <path d="M150 105 L105 164 L128 153 L70 205 L116 191 L45 240 L130 221 L150 178 L170 221 L255 240 L184 191 L230 205 L172 153 L195 164Z"/>
-            <path d="M150 160 L93 226 L125 212 L53 272 L116 256 L25 310 L132 286 L150 243 L168 286 L275 310 L184 256 L247 272 L175 212 L207 226Z"/>
-            <path d="M150 220 L92 282 L125 270 L55 325 L120 310 L45 350 L150 335 L255 350 L180 310 L245 325 L175 270 L208 282Z"/>
-        </g>
+    <!-- Individual layered branches -->
+    <g fill="url(#pineLight)" stroke="#16482b" stroke-width="1.5">
 
-        <!-- Fine branch details -->
-        <g fill="none" stroke="#82b77a" stroke-width="2" opacity=".55">
-            <path d="M150 45 L133 92 M150 80 L110 130 M150 125 L95 178 M150 170 L80 235 M150 215 L75 290"/>
-            <path d="M150 45 L167 92 M150 80 L190 130 M150 125 L205 178 M150 170 L220 235 M150 215 L225 290"/>
-        </g>
-    </svg>
+        <path d="M150 35 L130 76 145 70 113 105 145 93 150 125 155 93 187 105 155 70 170 76Z"/>
+
+        <path d="M150 85 L112 127 137 119 86 160 132 146 150 177 168 146 214 160 163 119 188 127Z"/>
+
+        <path d="M150 145 L103 191 132 181 69 225 127 211 150 249 173 211 231 225 168 181 197 191Z"/>
+
+        <path d="M150 205 L94 253 129 241 48 291 126 271 150 309 174 271 252 291 171 241 206 253Z"/>
+
+        <path d="M150 270 L100 309 130 301 75 342 150 329 225 342 170 301 200 309Z"/>
+
+    </g>
+
+    <!-- Fine pine needles -->
+    <g fill="none" stroke="#91c486" stroke-width="1.7"
+       stroke-linecap="round" opacity=".8">
+
+        <path d="
+        M150 25 l-9 25 M150 25 l9 25
+        M132 68 l-20 22 M132 68 l-4 27
+        M168 68 l20 22 M168 68 l4 27
+        M110 120 l-20 25 M110 120 l-5 30
+        M190 120 l20 25 M190 120 l5 30
+        M92 174 l-25 30 M92 174 l-5 32
+        M208 174 l25 30 M208 174 l5 32
+        M75 232 l-28 28 M75 232 l-5 34
+        M225 232 l28 28 M225 232 l5 34
+        M100 285 l-25 29 M100 285 l-3 32
+        M200 285 l25 29 M200 285 l3 32
+        M125 320 l-18 18 M175 320 l18 18"/>
+
+    </g>
+
+    <!-- Dark inner foliage for depth -->
+    <g fill="#07351f" opacity=".55">
+        <path d="M150 65 L132 105 150 96 168 105Z"/>
+        <path d="M150 125 L120 173 150 160 180 173Z"/>
+        <path d="M150 190 L112 239 150 222 188 239Z"/>
+        <path d="M150 255 L115 298 150 285 185 298Z"/>
+    </g>
+
+    <!-- Subtle branch highlights -->
+    <g fill="none" stroke="#b0d49a"
+       stroke-width="2" opacity=".45">
+        <path d="M150 42 L145 82 M150 95 L137 137
+                 M150 155 L132 199 M150 218 L130 263
+                 M150 280 L140 316"/>
+    </g>
+
+</svg>
 
     <div class="tree-trunk"></div>
 
