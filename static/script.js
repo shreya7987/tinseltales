@@ -277,4 +277,41 @@ function enableMessageDragging() {
 }
 
 enableMessageDragging();
-// STEP 51: Resize selected decoration
+function updateDecorationSize() {
+    const slider = document.getElementById("decorationSize");
+    const label = document.getElementById("decorationSizeValue");
+
+    if (!slider || !selectedDecoration) return;
+
+    const size = Number(slider.value);
+
+    selectedDecoration.style.fontSize = size + "px";
+    selectedDecoration.dataset.size = size;
+
+    if (label) label.textContent = size + "px";
+}
+
+function rotateDecoration(angle) {
+    if (!selectedDecoration) return;
+
+    const rotation =
+        Number(selectedDecoration.dataset.rotation || 0) + angle;
+
+    selectedDecoration.dataset.rotation = rotation;
+
+    selectedDecoration.style.transform =
+        "translate(-50%, -50%) rotate(" + rotation + "deg)";
+}
+
+function removeSelectedDecoration() {
+    if (!selectedDecoration) return;
+
+    selectedDecoration.remove();
+    selectedDecoration = null;
+}
+
+const decorationSlider = document.getElementById("decorationSize");
+
+if (decorationSlider) {
+    decorationSlider.addEventListener("input", updateDecorationSize);
+}
