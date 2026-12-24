@@ -687,3 +687,121 @@ h1 {
         transition: none !important;
     }
 }
+
+/* =====================================
+   TINSELTales - TREE MAGIC EFFECTS
+===================================== */
+
+/* Individual decorations on the tree */
+
+.christmas-tree {
+    position: relative;
+}
+
+.tree-top {
+    position: relative;
+    z-index: 1;
+}
+
+.tree-decoration-item {
+    position: absolute;
+    z-index: 5;
+    font-size: 23px;
+    transform: translate(-50%, -50%);
+    animation: decorationAppear 0.5s ease,
+               decorationGlow 2s ease-in-out infinite alternate;
+    cursor: default;
+    user-select: none;
+}
+
+/* Decoration entrance */
+
+@keyframes decorationAppear {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* Gentle decoration glow */
+
+@keyframes decorationGlow {
+    from {
+        filter: drop-shadow(0 0 2px gold);
+    }
+
+    to {
+        filter: drop-shadow(0 0 9px gold);
+    }
+}
+
+/* Christmas lights ON */
+
+.christmas-tree.lights-on::after {
+    content: "";
+    position: absolute;
+    inset: 25% 23% 18%;
+    z-index: 3;
+    pointer-events: none;
+
+    background:
+        radial-gradient(circle, #ffdb70 0 4px, transparent 5px)
+        10% 15% / 35px 35px,
+        radial-gradient(circle, #ff8ba7 0 4px, transparent 5px)
+        80% 30% / 40px 40px,
+        radial-gradient(circle, #8ce9ff 0 4px, transparent 5px)
+        30% 75% / 38px 38px,
+        radial-gradient(circle, #ffffff 0 4px, transparent 5px)
+        90% 85% / 40px 40px;
+
+    animation: lightsTwinkle 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes lightsTwinkle {
+    from {
+        opacity: 0.45;
+        filter: brightness(0.8);
+    }
+
+    to {
+        opacity: 1;
+        filter: brightness(1.8)
+                drop-shadow(0 0 8px gold);
+    }
+}
+
+/* Snow Queen tree effect */
+
+.christmas-tree[data-tree-style="snow"] .tree-top {
+    filter: grayscale(0.7) brightness(1.5)
+            drop-shadow(0 0 12px #d9efff);
+}
+
+/* Pink Fantasy tree effect */
+
+.christmas-tree[data-tree-style="pink"] .tree-top {
+    filter: hue-rotate(275deg) saturate(1.5)
+            drop-shadow(0 0 15px #ffb6df);
+}
+
+/* Mobile decoration sizing */
+
+@media (max-width: 600px) {
+    .tree-decoration-item {
+        font-size: 19px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .tree-decoration-item,
+    .christmas-tree.lights-on::after {
+        animation: none;
+    }
+}
