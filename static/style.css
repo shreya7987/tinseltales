@@ -1,5 +1,3 @@
-/* TinselTales - Christmas Styling */
-
 * {
     margin: 0;
     padding: 0;
@@ -7,18 +5,186 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #10172a;
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: Georgia, serif;
     color: white;
+    background:
+        radial-gradient(ellipse at 50% 75%, #243c55 0%, transparent 45%),
+        linear-gradient(180deg, #050b19, #101c32 65%, #172b3d);
+}
+
+/* Background glow */
+.night-sky {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 50% 55%,
+        rgba(255, 205, 120, 0.12), transparent 35%);
+    pointer-events: none;
+}
+
+/* Welcome content */
+.welcome-container {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
+    padding: 25px;
+}
+
+.christmas-label {
+    color: #f5d58b;
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-bottom: 20px;
 }
 
 h1 {
-    color: #ffb6d5;
-    margin-top: 40px;
+    font-size: clamp(48px, 9vw, 85px);
+    color: #f7d99b;
+    text-shadow:
+        0 0 12px rgba(255, 210, 130, 0.7),
+        0 0 35px rgba(255, 190, 100, 0.4);
+    animation: titleGlow 3s ease-in-out infinite alternate;
 }
 
-p {
-    margin-top: 15px;
-    color: #eeeeee;
+.tagline {
+    font-size: 20px;
+    color: #f5d7bd;
+    margin-top: 12px;
+    font-style: italic;
+}
+
+.welcome-text {
+    max-width: 520px;
+    line-height: 1.8;
+    color: #dce6f2;
+    margin-top: 22px;
+    font-size: 15px;
+}
+
+.tree-decoration {
+    font-size: 110px;
+    margin: 18px 0;
+    filter: drop-shadow(0 0 18px rgba(255, 210, 120, 0.6));
+    animation: treeFloat 3s ease-in-out infinite;
+}
+
+.start-button {
+    border: 1px solid #f5d58b;
+    border-radius: 35px;
+    padding: 15px 35px;
+    background: linear-gradient(135deg, #e9c477, #b88b48);
+    color: #172033;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(245, 213, 139, 0.35);
+    transition: 0.3s ease;
+}
+
+.start-button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 35px rgba(245, 213, 139, 0.7);
+}
+
+.start-button span {
+    margin-left: 8px;
+}
+
+.bottom-message {
+    margin-top: 25px;
+    color: #c5d1df;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* Falling snow */
+.snowflakes span {
+    position: fixed;
+    top: -30px;
+    z-index: 1;
+    color: white;
+    opacity: 0.8;
+    animation: snowfall linear infinite;
+}
+
+.snowflakes span:nth-child(1) { left: 5%; animation-duration: 9s; }
+.snowflakes span:nth-child(2) { left: 13%; animation-duration: 12s; animation-delay: 2s; }
+.snowflakes span:nth-child(3) { left: 22%; animation-duration: 10s; animation-delay: 1s; }
+.snowflakes span:nth-child(4) { left: 31%; animation-duration: 14s; }
+.snowflakes span:nth-child(5) { left: 42%; animation-duration: 11s; animation-delay: 3s; }
+.snowflakes span:nth-child(6) { left: 51%; animation-duration: 13s; }
+.snowflakes span:nth-child(7) { left: 63%; animation-duration: 10s; animation-delay: 2s; }
+.snowflakes span:nth-child(8) { left: 72%; animation-duration: 12s; }
+.snowflakes span:nth-child(9) { left: 81%; animation-duration: 9s; animation-delay: 1s; }
+.snowflakes span:nth-child(10) { left: 89%; animation-duration: 14s; }
+.snowflakes span:nth-child(11) { left: 95%; animation-duration: 11s; animation-delay: 2s; }
+.snowflakes span:nth-child(12) { left: 37%; animation-duration: 15s; animation-delay: 4s; }
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(-30px) rotate(0deg);
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* Twinkling stars */
+.stars span {
+    position: fixed;
+    color: #ffe6a3;
+    animation: twinkle 2s ease-in-out infinite alternate;
+}
+
+.stars span:nth-child(1) { top: 12%; left: 15%; }
+.stars span:nth-child(2) { top: 22%; right: 18%; animation-delay: 0.5s; }
+.stars span:nth-child(3) { top: 55%; left: 8%; animation-delay: 1s; }
+.stars span:nth-child(4) { top: 70%; right: 10%; animation-delay: 0.7s; }
+.stars span:nth-child(5) { top: 35%; left: 85%; animation-delay: 1.2s; }
+.stars span:nth-child(6) { top: 82%; left: 25%; animation-delay: 0.3s; }
+
+@keyframes twinkle {
+    from {
+        opacity: 0.2;
+        transform: scale(0.7);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.4);
+        text-shadow: 0 0 15px #ffe6a3;
+    }
+}
+
+/* Gentle floating tree */
+@keyframes treeFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+/* Glowing title */
+@keyframes titleGlow {
+    from { text-shadow: 0 0 12px #d9a94f; }
+    to { text-shadow: 0 0 30px #ffe6a3, 0 0 50px #c99a4a; }
+}
+
+/* Small-screen adjustments */
+@media (max-width: 600px) {
+    .welcome-text {
+        font-size: 14px;
+    }
+
+    .tree-decoration {
+        font-size: 85px;
+    }
+
+    .tagline {
+        font-size: 17px;
+    }
 }
