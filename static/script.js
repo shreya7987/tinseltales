@@ -202,19 +202,25 @@ function applySavedTheme() {
 
 // Apply theme when the studio opens
 applySavedTheme();
-// STEP 22: Display personalised Christmas message
+
+// STEP 29: Display message on the Christmas tree
 
 function addCustomMessage() {
     const input = document.getElementById("customMessage");
     const message = document.getElementById("treeMessage");
+    const treeMessage = document.getElementById("treePersonalMessage");
 
     const text = input.value.trim();
 
     if (text === "") {
         message.textContent =
             "Please write your Christmas wishes first! 💌";
+        treeMessage.textContent = "";
         return;
     }
 
-    message.textContent = "🎄 " + text + " ✨";
+    treeMessage.textContent = text;
+
+    message.textContent =
+        "✨ Your Christmas wishes are now on your tree! ✨";
 }
