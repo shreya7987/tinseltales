@@ -1486,3 +1486,29 @@ h1 {
         opacity: 0;
     }
 }
+/* ==================================
+   MAGICAL DECORATION EFFECTS
+================================== */
+
+.tree-decoration-item {
+    z-index: 6;
+    cursor: grab;
+    transition: filter .25s ease, scale .2s ease;
+    filter: drop-shadow(0 0 4px rgba(255, 220, 120, .7));
+}
+
+.tree-decoration-item:hover {
+    scale: 1.18;
+    filter: drop-shadow(0 0 9px gold);
+}
+
+.tree-decoration-item.selected-decoration {
+    scale: 1.2;
+    filter:
+        drop-shadow(0 0 5px white)
+        drop-shadow(0 0 12px gold);
+}
+
+.tree-decoration-item:active {
+    cursor: grabbing;
+}
