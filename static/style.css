@@ -1211,3 +1211,11 @@ h1 {
     overflow-wrap: anywhere;
     pointer-events: none;
 }
+/* STEP 44: Improve greeting font visibility */
+
+.tree-personal-message {
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
