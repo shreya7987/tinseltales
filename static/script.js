@@ -192,9 +192,6 @@ function previewTree() {
 // STEP 9: Apply the selected theme
 
 function applySavedTheme() {
-    selectTree("classic")
-    const selectedTheme =
-        localStorage.getItem("selectedTheme");
 
     const body = document.body;
 
@@ -202,13 +199,16 @@ function applySavedTheme() {
         return;
     }
 
+    selectTree("classic");
+
+    const selectedTheme =
+        localStorage.getItem("selectedTheme");
+
     body.classList.remove("theme-pink", "theme-midnight");
 
     if (selectedTheme === "pink") {
         body.classList.add("theme-pink");
-    }
-
-    else {
+    } else {
         body.classList.add("theme-midnight");
     }
 }
