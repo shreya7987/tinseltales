@@ -285,3 +285,41 @@ function enableMessageDragging() {
 }
 
 enableMessageDragging();
+// STEP 51: Resize selected decoration
+
+document.getElementById("decorationSize")?.addEventListener("input", function() {
+    if (!selectedDecoration) return;
+
+    decorationSize = Number(this.value);
+
+    selectedDecoration.style.fontSize = decorationSize + "px";
+    selectedDecoration.dataset.size = decorationSize;
+
+    document.getElementById("decorationSizeValue").textContent =
+        decorationSize + "px";
+});
+
+
+// Rotate selected decoration
+
+function rotateDecoration(angle) {
+    if (!selectedDecoration) return;
+
+    decorationRotation += angle;
+
+    selectedDecoration.dataset.rotation = decorationRotation;
+
+    selectedDecoration.style.transform =
+        "translate(-50%, -50%) rotate(" +
+        decorationRotation + "deg)";
+}
+
+
+// Remove selected decoration
+
+function removeSelectedDecoration() {
+    if (!selectedDecoration) return;
+
+    selectedDecoration.remove();
+    selectedDecoration = null;
+}
