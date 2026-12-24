@@ -25,23 +25,36 @@ function chooseTheme(theme) {
 function selectTree(type) {
 
     const tree = document.getElementById("christmasTree");
-    const treeTop = tree.querySelector(".tree-top");
 
-    if (type === "classic") {
-        treeTop.textContent = "🎄";
-    }
+    const validTrees = [
+        "classic",
+        "snow",
+        "pink",
+        "slim",
+        "golden",
+        "fantasy"
+    ];
 
-    else if (type === "snow") {
-        treeTop.textContent = "🌲";
-    }
-
-    else if (type === "pink") {
-        treeTop.textContent = "🎄";
+    if (!validTrees.includes(type)) {
+        return;
     }
 
     tree.dataset.treeStyle = type;
-}
 
+    const message = document.getElementById("previewMessage");
+
+    const treeNames = {
+        classic: "Classic Evergreen",
+        snow: "Snow Queen",
+        pink: "Pink Fantasy",
+        slim: "Elegant Slim",
+        golden: "Golden Glow",
+        fantasy: "Fantasy Tree"
+    };
+
+    message.textContent =
+        "✨ " + treeNames[type] + " selected!";
+}
 
 // STEP 4: Add decorations
 
