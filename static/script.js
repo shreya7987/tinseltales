@@ -315,15 +315,6 @@ function rotateDecoration(angle) {
         "translate(-50%, -50%) rotate(" + rotation + "deg)";
 }
 
-    const rotation =
-        Number(selectedDecoration.dataset.rotation || 0) + angle;
-
-    selectedDecoration.dataset.rotation = rotation;
-
-    selectedDecoration.style.transform =
-        "translate(-50%, -50%) rotate(" + rotation + "deg)";
-}
-
 function removeSelectedDecoration() {
     if (!selectedDecoration) return;
 
