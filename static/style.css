@@ -1446,3 +1446,43 @@ h1 {
         scale: 1.12;
     }
 }
+/* ==================================
+   FLOATING CHRISTMAS SNOW
+================================== */
+
+.snowfall {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.snowflake {
+    position: absolute;
+    top: -30px;
+    color: white;
+    opacity: .7;
+    animation: fallingSnow linear infinite;
+    text-shadow: 0 0 8px white;
+}
+
+@keyframes fallingSnow {
+    0% {
+        transform: translateY(-30px) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: .8;
+    }
+
+    85% {
+        opacity: .7;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
