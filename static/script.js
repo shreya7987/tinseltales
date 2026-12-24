@@ -25,23 +25,36 @@ function chooseTheme(theme) {
 function selectTree(type) {
 
     const tree = document.getElementById("christmasTree");
+    const illustration = tree?.querySelector(".tree-illustration");
 
-    const validTrees = [
-        "classic",
-        "snow",
-        "pink",
-        "slim",
-        "golden",
-        "fantasy"
-    ];
+    if (!tree || !illustration) return;
 
-    if (!validTrees.includes(type)) {
-        return;
-    }
-
-    tree.dataset.treeStyle = type;
-
-    const message = document.getElementById("previewMessage");
+    const treeStyles = {
+        classic: {
+            filter: "none",
+            transform: "scaleX(1)"
+        },
+        snow: {
+            filter: "grayscale(0.85) brightness(1.65) saturate(0.3)",
+            transform: "scaleX(1)"
+        },
+        pink: {
+            filter: "hue-rotate(210deg) saturate(1.8) brightness(1.15)",
+            transform: "scaleX(1)"
+        },
+        slim: {
+            filter: "none",
+            transform: "scaleX(0.72)"
+        },
+        golden: {
+            filter: "hue-rotate(-65deg) saturate(1.8) brightness(1.2)",
+            transform: "scaleX(1)"
+        },
+        fantasy: {
+            filter: "hue-rotate(100deg) saturate(2) brightness(1.15)",
+            transform: "scaleX(1)"
+        }
+    };
 
     const treeNames = {
         classic: "Classic Evergreen",
@@ -52,8 +65,19 @@ function selectTree(type) {
         fantasy: "Fantasy Tree"
     };
 
-    message.textContent =
-        "✨ " + treeNames[type] + " selected!";
+    if (!treeStyles[type]) return;
+
+    tree.dataset.treeStyle = type;
+
+    illustration.style.filter = treeStyles[type].filter;
+    illustration.style.transform = treeStyles[type].transform;
+    illustration.style.transformOrigin = "center bottom";
+
+    const message = document.getElementById("previewMessage");
+
+    if (message) {
+        message.textContent = "✨ " + treeNames[type] + " selected!";
+    }
 }
 
 // STEP 4: Add movable decorations
