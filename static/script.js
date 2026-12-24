@@ -229,3 +229,47 @@ function addCustomMessage() {
     message.textContent =
         "✨ Your customised Christmas wishes are on your tree! ✨";
 }
+function enableMessageDragging() {
+    const tree = document.getElementById("christmasTree");
+    const message = document.getElementById("treePersonalMessage");
+
+    if (!tree || !message) return;
+
+    let dragging = false;
+
+    message.addEventListener("pointerdown", function(event) {
+        if (!message.textContent.trim()) return;
+
+        dragging = true;
+        message.style.cursor = "grabbing";
+        message.setPointerCapture(event.pointerId);
+    });
+
+    message.addEventListener("pointermove", function(event) {
+        if (!dragging) return;
+
+        const rect = tree.getBoundingClientRect();
+
+        let x = event.clientX - rect.left;
+        let y = event.clientY - rect.top;
+
+        x = Math.max(rect.width * 0.1,
+            Math.min(x, rect.width * 0.9));
+
+        y = Math.max(30,
+            Math.min(y, rect.height - 30));
+
+        message.style.left = (x / rect.width * 100) + "%";
+        message.style.top = (y / rect.height * 100) + "%";
+    });
+
+    function stopDragging() {
+        dragging = false;
+        message.style.cursor = "grab";
+    }
+
+    message.addEventListener("pointerup", stopDragging);
+    message.addEventListener("pointercancel", stopDragging);
+}
+
+enableMessageDragging();
