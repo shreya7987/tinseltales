@@ -1017,3 +1017,110 @@ h1 {
         drop-shadow(0 0 7px #9bdcff)
         drop-shadow(0 5px 4px rgba(0,0,0,0.3));
 }
+/* =====================================
+   STEP 17 - NATURAL TREE DETAILS
+===================================== */
+
+.tree-layer {
+    background:
+        repeating-linear-gradient(
+            115deg,
+            transparent 0px,
+            transparent 8px,
+            rgba(120, 190, 120, 0.12) 9px,
+            transparent 12px
+        );
+    filter: drop-shadow(0 6px 5px rgba(0,0,0,0.3));
+}
+
+/* Branch highlights */
+.tree-layer-top {
+    border-bottom-color: #328b50;
+}
+
+.tree-layer-middle {
+    border-bottom-color: #216f40;
+}
+
+.tree-layer-bottom {
+    border-bottom-color: #14532f;
+}
+
+/* Natural branch depth */
+.tree-layer::before {
+    content: "";
+    position: absolute;
+    left: -70%;
+    bottom: -100px;
+    width: 140%;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(5, 40, 20, 0.25);
+    filter: blur(5px);
+    pointer-events: none;
+}
+
+/* Soft green glow */
+.christmas-tree {
+    filter:
+        drop-shadow(0 10px 12px rgba(0,0,0,0.3))
+        drop-shadow(0 0 12px rgba(70,180,110,0.18));
+}
+
+/* Tree trunk detail */
+.tree-trunk {
+    box-shadow:
+        inset 5px 0 5px rgba(255,255,255,0.12),
+        inset -5px 0 5px rgba(0,0,0,0.2);
+}
+/* =====================================
+   STEP 18 - DISTINCT TREE SHAPES
+===================================== */
+
+/* Classic Evergreen */
+.christmas-tree[data-tree-style="classic"] .tree-layer {
+    transform: translateX(-50%) scaleX(1);
+}
+
+/* Snow Queen - fuller branches */
+.christmas-tree[data-tree-style="snow"] .tree-layer {
+    transform: translateX(-50%) scaleX(1.08);
+}
+
+/* Pink Fantasy - soft rounded silhouette */
+.christmas-tree[data-tree-style="pink"] .tree-layer {
+    transform: translateX(-50%) scaleX(1.04);
+    filter: drop-shadow(0 0 8px rgba(255,190,225,0.4));
+}
+/* Pink Fantasy - actual pink branches */
+
+.christmas-tree[data-tree-style="pink"] .tree-layer-top {
+    border-bottom-color: #f7b9dc;
+}
+
+.christmas-tree[data-tree-style="pink"] .tree-layer-middle {
+    border-bottom-color: #ed9acb;
+}
+
+.christmas-tree[data-tree-style="pink"] .tree-layer-bottom {
+    border-bottom-color: #d879b5;
+}
+
+.christmas-tree[data-tree-style="pink"] {
+    filter:
+        drop-shadow(0 0 12px rgba(255,160,215,0.5));
+}
+/* Elegant Slim */
+.christmas-tree[data-tree-style="slim"] .tree-layer {
+    transform: translateX(-50%) scaleX(0.72);
+}
+
+/* Golden Glow - wide, luxurious silhouette */
+.christmas-tree[data-tree-style="golden"] .tree-layer {
+    transform: translateX(-50%) scaleX(1.15);
+}
+
+/* Fantasy Tree - softly expanded */
+.christmas-tree[data-tree-style="fantasy"] .tree-layer {
+    transform: translateX(-50%) scaleX(0.92);
+}
