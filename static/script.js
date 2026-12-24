@@ -124,3 +124,30 @@ function previewTree() {
         "✨ Your Christmas masterpiece is ready for preview!";
 
 }
+
+// STEP 9: Apply the selected theme
+
+function applySavedTheme() {
+
+    const selectedTheme =
+        localStorage.getItem("selectedTheme");
+
+    const body = document.body;
+
+    if (!body.classList.contains("studio-page")) {
+        return;
+    }
+
+    body.classList.remove("theme-pink", "theme-midnight");
+
+    if (selectedTheme === "pink") {
+        body.classList.add("theme-pink");
+    }
+
+    else {
+        body.classList.add("theme-midnight");
+    }
+}
+
+// Apply theme when the studio opens
+applySavedTheme();
