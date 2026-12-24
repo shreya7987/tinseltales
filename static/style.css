@@ -432,3 +432,258 @@ h1 {
         transition: none !important;
     }
 }
+/* =====================================
+   TINSELTales - CHRISTMAS STUDIO
+===================================== */
+
+.studio-page {
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background:
+        radial-gradient(ellipse at top, #263b59, transparent 60%),
+        linear-gradient(145deg, #080e1d, #111c31, #080d19);
+    color: #fff;
+}
+
+/* Header */
+
+.studio-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    background: rgba(5, 12, 27, 0.65);
+}
+
+.studio-logo {
+    color: #f5d58b;
+    text-decoration: none;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.studio-subtitle {
+    color: #c5d3e5;
+    font-size: 13px;
+}
+
+.studio-back {
+    color: #f5d58b;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* Introduction */
+
+.studio-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px 22px;
+}
+
+.studio-intro {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.studio-intro h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    margin: 12px 0;
+}
+
+.studio-intro > p:last-child {
+    color: #cbd6e5;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Main workspace */
+
+.studio-workspace {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 25px;
+    align-items: stretch;
+}
+
+/* Tree preview */
+
+.tree-preview {
+    min-height: 520px;
+    border: 1px solid rgba(235, 205, 145, 0.3);
+    border-radius: 25px;
+    background:
+        radial-gradient(circle at center,
+        rgba(255, 207, 126, 0.12), transparent 60%),
+        rgba(20, 34, 54, 0.75);
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+}
+
+.preview-heading {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    color: #f5d58b;
+    font-size: 15px;
+}
+
+.christmas-tree {
+    position: relative;
+    width: 230px;
+    height: 310px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    filter: drop-shadow(0 0 18px rgba(70, 190, 130, 0.2));
+    animation: treeFloat 3s ease-in-out infinite;
+}
+
+.tree-star {
+    font-size: 42px;
+    z-index: 2;
+    filter: drop-shadow(0 0 12px gold);
+}
+
+.tree-top {
+    font-size: 175px;
+    line-height: 1;
+}
+
+.tree-trunk {
+    width: 28px;
+    height: 30px;
+    margin-top: -5px;
+    border-radius: 4px;
+    background: #79502f;
+}
+
+.tree-caption {
+    color: #c9d4e4;
+    font-size: 13px;
+    font-style: italic;
+}
+
+/* Decoration panel */
+
+.decoration-panel {
+    padding: 25px;
+    border-radius: 25px;
+    border: 1px solid rgba(255,255,255,0.13);
+    background: rgba(18, 30, 50, 0.85);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+.decoration-panel h2 {
+    text-align: center;
+    color: #f5d58b;
+    font-size: 23px;
+    margin-bottom: 25px;
+}
+
+.studio-section {
+    margin-bottom: 25px;
+}
+
+.studio-section h3 {
+    color: #dce7f5;
+    font-size: 15px;
+    margin-bottom: 13px;
+}
+
+.tree-choices,
+.decoration-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.studio-section button {
+    border: 1px solid rgba(220, 210, 180, 0.25);
+    border-radius: 12px;
+    padding: 11px 14px;
+    background: rgba(255,255,255,0.07);
+    color: white;
+    cursor: pointer;
+    font-size: 13px;
+    transition: 0.3s ease;
+}
+
+.studio-section button:hover {
+    background: rgba(245, 213, 139, 0.18);
+    border-color: #f5d58b;
+    transform: translateY(-3px);
+}
+
+/* Preview button */
+
+.preview-tree-button {
+    width: 100%;
+    border: none;
+    border-radius: 30px;
+    padding: 15px;
+    margin-top: 10px;
+    background: linear-gradient(135deg, #e9c477, #b88b48);
+    color: #172033;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.preview-tree-button:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 25px rgba(245, 213, 139, 0.4);
+}
+
+.preview-message {
+    text-align: center;
+    color: #f5d58b;
+    margin-top: 20px;
+    font-size: 15px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 750px) {
+
+    .studio-header {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .studio-subtitle {
+        order: 3;
+        width: 100%;
+        text-align: center;
+    }
+
+    .studio-workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .tree-preview {
+        min-height: 430px;
+    }
+
+    .decoration-panel {
+        padding: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .studio-page *,
+    .studio-page *::before,
+    .studio-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
