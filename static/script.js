@@ -528,7 +528,7 @@ function loadSharedTree() {
         `;
 
         button.onclick = function() {
-            window.location.href = "/create";
+            window.location.href = "/";
         };
 
         document.body.appendChild(button);
