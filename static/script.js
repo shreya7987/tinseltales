@@ -107,6 +107,10 @@ function addDecoration(decoration) {
     item.addEventListener("pointercancel", function() {
         dragging = false;
     });
+    // Remove decoration on double click or double tap
+item.addEventListener("dblclick", function() {
+    item.remove();
+});
 }
 
 // STEP 5: Toggle Christmas lights
