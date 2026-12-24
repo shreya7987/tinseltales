@@ -1209,7 +1209,10 @@ h1 {
         0 0 18px #ffffff;
     z-index: 20;
     overflow-wrap: anywhere;
-    pointer-events: none;
+    pointer-events: auto;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
 }
 /* STEP 44: Improve greeting font visibility */
 
