@@ -301,10 +301,8 @@ function updateDecorationSize() {
 }
 
 function rotateDecoration(angle) {
-    alert("Rotate button clicked!");
 
     if (!selectedDecoration) {
-        alert("Please select a decoration first!");
         return;
     }
 
