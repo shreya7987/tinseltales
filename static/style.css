@@ -875,3 +875,105 @@ h1 {
     background: linear-gradient(135deg,
     #e4d6a9, #a9c9ef);
 }
+
+/* =====================================
+   STEP 11 - REALISTIC LAYERED TREE
+===================================== */
+
+.christmas-tree {
+    position: relative;
+    width: 260px;
+    height: 340px;
+    display: block;
+    animation: treeFloat 3s ease-in-out infinite;
+    filter: drop-shadow(0 12px 15px rgba(0,0,0,0.35));
+}
+
+/* Green layered branches */
+
+.tree-layer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: solid transparent;
+    border-right: solid transparent;
+    border-bottom: solid #145c36;
+    filter: drop-shadow(0 5px 4px rgba(0,0,0,0.25));
+}
+
+.tree-layer-top {
+    top: 30px;
+    border-left-width: 65px;
+    border-right-width: 65px;
+    border-bottom-width: 125px;
+    border-bottom-color: #237d48;
+}
+
+.tree-layer-middle {
+    top: 95px;
+    border-left-width: 100px;
+    border-right-width: 100px;
+    border-bottom-width: 155px;
+    border-bottom-color: #17663b;
+}
+
+.tree-layer-bottom {
+    top: 165px;
+    border-left-width: 130px;
+    border-right-width: 130px;
+    border-bottom-width: 160px;
+    border-bottom-color: #104c30;
+}
+
+/* Branch highlights */
+
+.tree-layer::after {
+    content: "";
+    position: absolute;
+    top: 20px;
+    left: -45px;
+    width: 90px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(110, 190, 120, 0.25);
+}
+
+/* Tree trunk */
+
+.tree-trunk {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 32px;
+    height: 42px;
+    margin: 0;
+    border-radius: 5px;
+    background: linear-gradient(
+        90deg,
+        #58351e,
+        #a16a3b,
+        #58351e
+    );
+    z-index: -1;
+}
+
+/* Tree star */
+
+.tree-star {
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 38px;
+    z-index: 6;
+    filter: drop-shadow(0 0 12px gold);
+}
+
+/* Keep decorations above branches */
+
+.tree-decoration-item {
+    z-index: 8;
+}
