@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Tinsel Tales | Christmas Magic</title>
+    <title>TinselTales | A Christmas Wonderland</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
@@ -12,13 +11,67 @@
 
 <body>
 
-    <h1>🎄 Welcome to Tinsel Tales! 🎄</h1>
+    <!-- Animated background -->
+    <div class="night-sky"></div>
 
-    <p>☃️Create, decorate and share your Christmas magic☃️!</p>
+    <!-- Floating snowflakes -->
+    <div class="snowflakes" aria-hidden="true">
+        <span>❄</span>
+        <span>❅</span>
+        <span>❆</span>
+        <span>❄</span>
+        <span>❅</span>
+        <span>❆</span>
+        <span>❄</span>
+        <span>❅</span>
+        <span>❆</span>
+        <span>❄</span>
+        <span>❅</span>
+        <span>❆</span>
+    </div>
 
-    <button onclick="welcomeMessage()">
-       ✨️ Enter the Christmas Wonderland ✨
-    </button>
+    <!-- Twinkling stars -->
+    <div class="stars" aria-hidden="true">
+        <span>✦</span>
+        <span>✧</span>
+        <span>✦</span>
+        <span>✧</span>
+        <span>✦</span>
+        <span>✧</span>
+    </div>
+
+    <!-- Main welcome section -->
+    <main class="welcome-container">
+
+        <div class="christmas-label">
+            ✨ THE MAGIC OF CHRISTMAS ✨
+        </div>
+
+        <h1>TinselTales</h1>
+
+        <p class="tagline">
+            Where Every Tree 🎄 Tells a Tale
+        </p>
+
+        <p class="welcome-text">
+            Step into a magical winter wonderland❄️.
+            Create your own Christmas tree, decorate it
+            with love, and share the festive joy☃️!
+        </p>
+
+        <div class="tree-decoration">
+            🎄
+        </div>
+
+        <button class="start-button" onclick="welcomeMessage()">
+            Start Creating <span>✧</span>
+        </button>
+
+        <p class="bottom-message">
+           ✨️ Create • Decorate • Share the Magic ✨️
+        </p>
+
+    </main>
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>
 
