@@ -210,6 +210,7 @@ function addCustomMessage() {
     const treeMessage = document.getElementById("treePersonalMessage");
     const color = document.getElementById("messageColor");
     const font = document.getElementById("messageFont");
+    const size = document.getElementById("messageSize");
 
     const text = input.value.trim();
 
@@ -223,8 +224,8 @@ function addCustomMessage() {
     treeMessage.textContent = text;
     treeMessage.style.color = color.value;
     treeMessage.style.fontFamily = font.value;
+    treeMessage.style.fontSize = size.value;
 
     message.textContent =
         "✨ Your customised Christmas wishes are on your tree! ✨";
 }
-
