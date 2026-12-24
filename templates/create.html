@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Decoration Studio | TinselTales</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="studio-page">
+
+    <header class="studio-header">
+        <a href="/themes" class="studio-logo">🎄 TinselTales</a>
+
+        <span class="studio-subtitle">
+            Your Little Christmas Wonderland
+        </span>
+
+        <a href="/themes" class="studio-back">← Themes</a>
+    </header>
+
+    <main class="studio-container">
+
+        <section class="studio-intro">
+            <p class="christmas-label">✧ LET THE MAGIC BEGIN ✧</p>
+
+            <h1>Design Your Christmas Tree</h1>
+
+            <p>
+                A little sparkle, a little creativity,
+                and a whole lot of Christmas magic!
+            </p>
+        </section>
+
+        <section class="studio-workspace">
+
+            <!-- Christmas tree preview -->
+            <div class="tree-preview">
+
+                <div class="preview-heading">
+                    <span>Your Christmas Creation</span>
+                    <span>✨</span>
+                </div>
+
+                <div class="christmas-tree" id="christmasTree">
+                    <div class="tree-star">⭐</div>
+                    <div class="tree-top">🎄</div>
+                    <div class="tree-trunk"></div>
+                </div>
+
+                <p class="tree-caption">
+                    Your masterpiece starts here!
+                </p>
+
+            </div>
+
+            <!-- Decoration controls -->
+            <div class="decoration-panel">
+
+                <h2>✧ Decoration Studio ✧</h2>
+
+                <div class="studio-section">
+                    <h3>Choose Your Tree</h3>
+
+                    <div class="tree-choices">
+                        <button onclick="selectTree('classic')">🌲 Classic</button>
+                        <button onclick="selectTree('snow')">❄️ Snow Queen</button>
+                        <button onclick="selectTree('pink')">🎀 Pink Fantasy</button>
+                    </div>
+                </div>
+
+                <div class="studio-section">
+                    <h3>Add Decorations</h3>
+
+                    <div class="decoration-choices">
+                        <button onclick="addDecoration('🔴')">🔴 Bauble</button>
+                        <button onclick="addDecoration('🎀')">🎀 Bow</button>
+                        <button onclick="addDecoration('🔔')">🔔 Bell</button>
+                        <button onclick="addDecoration('❄️')">❄️ Snowflake</button>
+                        <button onclick="addDecoration('🍬')">🍬 Candy Cane</button>
+                        <button onclick="addDecoration('✨')">✨ Sparkle</button>
+                    </div>
+                </div>
+
+                <div class="studio-section">
+                    <h3>Tree Lights</h3>
+
+                    <button onclick="toggleLights()">
+                        💡 Toggle Lights
+                    </button>
+                </div>
+
+                <div class="studio-section">
+                    <h3>Special Magic</h3>
+
+                    <button onclick="surpriseTree()">
+                        🎁 Surprise Me!
+                    </button>
+
+                    <button onclick="clearTree()">
+                        ↺ Reset Tree
+                    </button>
+                </div>
+
+                <button class="preview-tree-button"
+                        onclick="previewTree()">
+                    ✨ Preview My Tree
+                </button>
+
+            </div>
+
+        </section>
+
+        <div id="previewMessage" class="preview-message"></div>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
