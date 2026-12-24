@@ -141,7 +141,7 @@ function previewTree() {
 // STEP 9: Apply the selected theme
 
 function applySavedTheme() {
-
+    selectTree("classic")
     const selectedTheme =
         localStorage.getItem("selectedTheme");
 
