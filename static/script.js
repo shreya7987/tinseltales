@@ -162,30 +162,35 @@ function toggleLights() {
     if (!isOn) return;
 
     for (let i = 0; i < 20; i++) {
-        const light = document.createElement("span");
+    const light = document.createElement("span");
 
-        light.className = "fairy-light";
+    light.className = "fairy-light";
 
-        const row = Math.floor(i / 8);
-        const column = i % 8;
+    const row = Math.floor(i / 5);
+    const column = i % 5;
 
-        const width = 22 + row * 14;
+    const rowWidths = [25, 43, 62, 80];
 
-        light.style.left =
-            (50 - width / 2 + column * width / 7) + "%";
+    const width = rowWidths[row];
 
-        light.style.top =
-            (15 + row * 17 + (column % 2) * 4) + "%";
+    light.style.left =
+        (50 - width / 2 + column * width / 4) + "%";
 
-        light.style.animationDelay =
-            (Math.random() * 2) + "s";
+    light.style.top =
+        (17 + row * 19 + (column % 2) * 3) + "%";
 
-        light.style.backgroundColor = [
-            "#fff2a6", "#ff6485", "#78eaff",
-            "#ffcc55", "#ffffff"
-        ][i % 5];
+    light.style.animationDelay =
+        (Math.random() * 2) + "s";
 
-        tree.appendChild(light);
+    light.style.backgroundColor = [
+        "#fff2a6",
+        "#ff6485",
+        "#78eaff",
+        "#ffcc55",
+        "#ffffff"
+    ][i % 5];
+
+    tree.appendChild(light);
     }
 }
 
