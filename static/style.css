@@ -188,3 +188,247 @@ h1 {
         font-size: 17px;
     }
 }
+
+/* =================================
+   TINSELTales - THEME SELECTION
+================================= */
+
+.theme-page {
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background:
+        radial-gradient(ellipse at 50% 20%,
+        rgba(65, 75, 115, 0.35), transparent 55%),
+        linear-gradient(145deg, #080d1c, #17243a, #090e1c);
+}
+
+.theme-container {
+    min-height: 100vh;
+    width: 100%;
+    padding: 65px 25px 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.theme-page .christmas-label {
+    animation: themeFadeIn 1s ease both;
+}
+
+.theme-page h1 {
+    font-size: clamp(35px, 7vw, 65px);
+    margin-bottom: 15px;
+    animation: themeFadeIn 1.2s ease both;
+}
+
+.theme-description {
+    max-width: 600px;
+    color: #d6deeb;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 45px;
+    animation: themeFadeIn 1.5s ease both;
+}
+
+/* Theme cards layout */
+
+.theme-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    width: 100%;
+    max-width: 900px;
+}
+
+/* Individual cards */
+
+.theme-card {
+    padding: 35px 25px;
+    min-height: 340px;
+    border-radius: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(12px);
+    transition: transform 0.4s ease,
+                box-shadow 0.4s ease;
+    animation: cardAppear 1s ease both;
+}
+
+.theme-card:hover {
+    transform: translateY(-12px) scale(1.02);
+}
+
+.pink-card {
+    background:
+        linear-gradient(145deg,
+        rgba(255, 190, 220, 0.22),
+        rgba(125, 85, 145, 0.2));
+    border-color: rgba(255, 190, 225, 0.5);
+    box-shadow: 0 0 25px rgba(255, 160, 210, 0.12);
+}
+
+.pink-card:hover {
+    box-shadow: 0 0 35px rgba(255, 160, 210, 0.35);
+}
+
+.midnight-card {
+    background:
+        linear-gradient(145deg,
+        rgba(45, 85, 145, 0.3),
+        rgba(15, 25, 55, 0.5));
+    border-color: rgba(180, 205, 255, 0.4);
+    box-shadow: 0 0 25px rgba(100, 150, 255, 0.12);
+}
+
+.midnight-card:hover {
+    box-shadow: 0 0 35px rgba(100, 150, 255, 0.35);
+}
+
+/* Card decorations */
+
+.theme-icon {
+    font-size: 65px;
+    margin-bottom: 20px;
+    animation: iconFloat 3s ease-in-out infinite;
+}
+
+.theme-card h2 {
+    font-size: 27px;
+    margin-bottom: 15px;
+    color: #fff1dc;
+}
+
+.pink-card h2 {
+    color: #ffc8e4;
+}
+
+.midnight-card h2 {
+    color: #c9dcff;
+}
+
+.theme-card p {
+    color: #e1e5ee;
+    line-height: 1.8;
+    font-size: 14px;
+    max-width: 300px;
+    margin-bottom: 25px;
+}
+
+/* Theme buttons */
+
+.theme-card button {
+    border: none;
+    border-radius: 30px;
+    padding: 13px 22px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.pink-card button {
+    color: #572b48;
+    background: linear-gradient(135deg, #ffd3e8, #e8b4dc);
+    box-shadow: 0 0 15px rgba(255, 190, 225, 0.25);
+}
+
+.midnight-card button {
+    color: #17233c;
+    background: linear-gradient(135deg, #e4d6a9, #a9c9ef);
+    box-shadow: 0 0 15px rgba(180, 205, 255, 0.25);
+}
+
+.theme-card button:hover {
+    transform: scale(1.07);
+    filter: brightness(1.1);
+}
+
+/* Back navigation */
+
+.back-link {
+    margin-top: 40px;
+    color: #d7d9e7;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.back-link:hover {
+    color: #f5d58b;
+    transform: translateX(-4px);
+}
+
+/* Animations */
+
+@keyframes themeFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes iconFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Mobile responsive design */
+
+@media (max-width: 650px) {
+    .theme-container {
+        padding: 45px 18px 30px;
+    }
+
+    .theme-options {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        max-width: 420px;
+    }
+
+    .theme-card {
+        min-height: 300px;
+        padding: 28px 20px;
+    }
+
+    .theme-description {
+        font-size: 14px;
+        margin-bottom: 30px;
+    }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    .theme-page *,
+    .theme-page *::before,
+    .theme-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
