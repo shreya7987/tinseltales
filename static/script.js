@@ -229,8 +229,4 @@ function addCustomMessage() {
         "✨ Your customised Christmas wishes are on your tree! ✨";
 }
 
-    treeMessage.textContent = text;
 
-    message.textContent =
-        "✨ Your Christmas wishes are now on your tree! ✨";
-}
