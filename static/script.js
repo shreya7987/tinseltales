@@ -385,3 +385,33 @@ const decorationSlider = document.getElementById("decorationSize");
 if (decorationSlider) {
     decorationSlider.addEventListener("input", updateDecorationSize);
 }
+// ==================================
+// GENTLE CHRISTMAS SNOWFALL
+// ==================================
+
+function createSnowfall() {
+    const studio = document.querySelector(".studio-page");
+
+    if (!studio || document.querySelector(".snowfall")) return;
+
+    const snowContainer = document.createElement("div");
+    snowContainer.className = "snowfall";
+
+    for (let i = 0; i < 35; i++) {
+        const snow = document.createElement("span");
+
+        snow.className = "snowflake";
+        snow.textContent = "❄";
+
+        snow.style.left = Math.random() * 100 + "%";
+        snow.style.animationDuration = (6 + Math.random() * 8) + "s";
+        snow.style.animationDelay = (-Math.random() * 12) + "s";
+        snow.style.fontSize = (8 + Math.random() * 12) + "px";
+
+        snowContainer.appendChild(snow);
+    }
+
+    studio.appendChild(snowContainer);
+}
+
+createSnowfall();
