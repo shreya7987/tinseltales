@@ -96,7 +96,36 @@
                         <button onclick="addDecoration('✨')">✨ Sparkle</button>
                     </div>
                 </div>
+<div class="studio-section decoration-editor">
+    <h3>✨ Customise Your Decoration</h3>
 
+    <p>Select a decoration on your tree to edit it.</p>
+
+    <label for="decorationSize">Decoration Size</label>
+    <input
+        type="range"
+        id="decorationSize"
+        min="15"
+        max="60"
+        value="30"
+    >
+
+    <p id="decorationSizeValue">30px</p>
+
+    <div class="decoration-edit-buttons">
+        <button onclick="rotateDecoration(-15)">
+            ↶ Rotate Left
+        </button>
+
+        <button onclick="rotateDecoration(15)">
+            ↷ Rotate Right
+        </button>
+
+        <button onclick="removeSelectedDecoration()">
+            🗑️ Remove
+        </button>
+    </div>
+</div>
                 <div class="studio-section">
                     <h3>Tree Lights</h3>
 
