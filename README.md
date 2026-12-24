@@ -48,17 +48,29 @@ Explore TinselTales: [https://tinseltales.onrender.com/]
 📂 Project Structure
 
 tinseltales/
+
 │
+
 ├── app.py 
+
 │ 
+
 ├── templates/ 
+
 │ ├── index.html 
+
 │ ├── themes.html
+
 │ └── create.html 
+
 │
+
 ├── static/
+
 │ ├── style.css
+
 │ └── script.js 
+
 │ └── README.md 
 
 💻 Run Locally
