@@ -1543,3 +1543,72 @@ h1 {
         background-position: 95px 110px, 175px 195px, 255px 180px;
     }
 }
+/* =====================================
+   FINAL TREE ACTION TOOLBAR
+===================================== */
+
+.tree-action-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 20px auto;
+    width: 100%;
+}
+
+.tree-action-toolbar button,
+.share-options button {
+    padding: 11px 17px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.tree-action-toolbar button:hover,
+.share-options button:hover {
+    background: rgba(255, 255, 255, 0.28);
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+.tree-action-toolbar button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.share-options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+    margin: 12px auto 20px;
+    padding: 15px;
+    max-width: 500px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 18px;
+    background: rgba(8, 15, 35, 0.85);
+}
+
+.share-options[hidden] {
+    display: none;
+}
+
+@media (max-width: 480px) {
+    .tree-action-toolbar button,
+    .share-options button {
+        font-size: 12px;
+        padding: 10px 13px;
+    }
+
+    .tree-action-toolbar {
+        gap: 7px;
+    }
+}
