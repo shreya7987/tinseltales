@@ -68,7 +68,9 @@ function addDecoration(decoration) {
 
     item.className = "tree-decoration-item";
     item.textContent = decoration;
-
+item.style.fontSize = "30px";
+item.dataset.rotation = "0";
+item.dataset.size = "30";
     item.style.left = (25 + Math.random() * 50) + "%";
     item.style.top = (25 + Math.random() * 50) + "%";
 
@@ -78,13 +80,21 @@ function addDecoration(decoration) {
 
     let dragging = false;
 
-    item.addEventListener("pointerdown", function(event) {
+     item.addEventListener("pointerdown", function(event) {
 
-        dragging = true;
-        item.setPointerCapture(event.pointerId);
+    selectedDecoration = item;
 
-    });
+    decorationRotation = Number(item.dataset.rotation);
+    decorationSize = Number(item.dataset.size);
 
+    document.getElementById("decorationSize").value = decorationSize;
+    document.getElementById("decorationSizeValue").textContent =
+        decorationSize + "px";
+
+    dragging = true;
+    item.setPointerCapture(event.pointerId);
+
+});
     item.addEventListener("pointermove", function(event) {
 
         if (!dragging) return;
