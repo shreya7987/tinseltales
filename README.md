@@ -83,5 +83,7 @@ http://127.0.0.1:5000/
 ❤️ Project Goal
 
 The goal of TinselTales is to bring creativity and festive joy together through an interactive digital Christmas experience.
+
 Create. Decorate. Personalise. Share.
+
 🎄 Make this Christmas a little more magical with TinselTales!
